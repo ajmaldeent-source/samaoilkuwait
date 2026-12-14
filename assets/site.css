@@ -267,3 +267,38 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 @keyframes ribbonwave{0%,100%{transform:translateY(0) rotate(0) skewY(0)}25%{transform:translateY(-2px) rotate(-1.2deg) skewY(-1deg)}75%{transform:translateY(2px) rotate(1deg) skewY(1deg)}}
 @media (max-width:760px){.trust{flex-direction:row;align-items:center}.trust .ribbon{width:96px;margin:0}}
 @media (prefers-reduced-motion:reduce){.trust .ribbon{animation:none}}
+/* Kuwait corner flag */
+.hero,.banner{overflow:hidden}
+.kwcorner{position:absolute;top:0;right:0;z-index:3;width:min(46vw,620px);height:auto;pointer-events:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+.banner .kwcorner{width:min(40vw,520px)}
+.kwrib{transform-origin:100% 0;animation:kwrib 5s ease-in-out infinite}
+@keyframes kwrib{0%,100%{transform:translateY(0) skewY(0)}50%{transform:translateY(6px) skewY(-1.5deg)}}
+.trust{z-index:5;background:rgba(5,40,22,.72);border-color:rgba(255,255,255,.35);border-left-color:var(--gold)}
+@media (max-width:760px){.kwcorner,.banner .kwcorner{width:62vw;opacity:.9}}
+@media (prefers-reduced-motion:reduce){.kwrib{animation:none}}
+
+/* Skyline stats */
+.sky{background:#fff}
+.sky-img{position:relative;height:420px;overflow:hidden}
+.sky-img img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.sky-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,28,54,.05) 30%,rgba(7,28,54,.55))}
+.sky-card{position:absolute;z-index:2;left:50%;bottom:28px;transform:translateX(-50%);width:min(1080px,calc(100% - 40px));display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:20px;box-shadow:0 20px 40px -20px rgba(7,28,54,.6)}
+.sky-card div{padding:22px 26px;border-left:1px solid rgba(11,42,79,.15)}
+.sky-card div:first-child{border-left:0}
+.sky-card b{display:block;font-size:2rem;line-height:1.1;color:var(--blue);font-weight:800}
+.sky-card span{font-size:.9rem;color:var(--muted)}
+.sky-card b span{font-size:inherit;color:inherit}
+.credit{position:absolute;z-index:2;right:10px;top:8px;font-size:.68rem;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.mq{background:var(--navy);overflow:hidden;white-space:nowrap;padding:16px 0}
+.mq>div{display:inline-block;animation:mq 40s linear infinite}
+.mq span{color:#fff;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;margin:0 26px}
+.mq i{color:var(--gold);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+.bigstats{display:grid;grid-template-columns:repeat(5,1fr);padding-top:60px;padding-bottom:64px}
+.bigstats div{border-left:1px solid var(--line);padding:6px 22px}
+.bigstats b{display:block;font-size:clamp(2.2rem,4vw,3.3rem);line-height:1.05;font-weight:800;background:linear-gradient(90deg,var(--blue),var(--navy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bigstats b span{font-size:inherit}
+.bigstats span{color:var(--muted);font-size:.95rem}
+@media (max-width:900px){.sky-img{height:auto}.sky-img img{height:260px}.sky-card{position:relative;left:auto;bottom:auto;transform:none;margin:-60px auto 0;grid-template-columns:1fr 1fr}.sky-card div:nth-child(3){border-left:0}.bigstats{grid-template-columns:repeat(3,1fr);row-gap:26px}}
+@media (max-width:520px){.bigstats{grid-template-columns:1fr 1fr}.sky-card b{font-size:1.5rem}.sky-card div{padding:16px}}
+@media (prefers-reduced-motion:reduce){.mq>div{animation:none}}
