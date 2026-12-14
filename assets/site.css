@@ -241,3 +241,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 .lgc figcaption{border-top:1px solid var(--line);background:var(--bg-soft);padding:12px 14px;text-align:center;font-weight:700;font-size:.88rem;color:var(--navy);line-height:1.35;min-height:62px;display:flex;align-items:center;justify-content:center}
 @media (max-width:640px){.lgc .lg{height:120px}.lgc figcaption{font-size:.8rem;min-height:56px}}
 .lgc figcaption{flex:1}
+/* Trust badge */
+.trust{position:absolute;z-index:4;top:22px;right:22px;display:flex;align-items:center;gap:12px;background:rgba(7,28,54,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(242,183,5,.55);border-left:4px solid var(--gold);border-radius:12px;padding:10px 16px 10px 12px;color:#fff;max-width:340px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.trust .kwflag{width:46px;height:23px;flex:none;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.trust b{display:block;color:var(--gold);font-size:.98rem;line-height:1.2}
+.trust span{font-size:.8rem;color:#dbe5f2;line-height:1.3}
+.trust b span{font-size:inherit;color:inherit}
+@media (max-width:760px){.trust{top:auto;bottom:14px;right:12px;left:12px;max-width:none;padding:8px 12px}.trust .kwflag{width:38px;height:19px}.trust b{font-size:.9rem}.hero-dots{bottom:92px}.banner{padding-bottom:110px}}
