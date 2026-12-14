@@ -261,3 +261,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 @media (max-width:760px){.kwflag{width:42px;height:22px}.flagwrap .pole{height:34px}}
 @media (prefers-reduced-motion:reduce){.kwflag i{animation:none!important}}
 .trust{max-width:400px}@media (max-width:760px){.trust{max-width:none}}
+/* Ribbon flag */
+.trust{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 16px 12px}
+.trust .ribbon{width:150px;height:auto;margin:-4px 0 0 -6px;transform-origin:20% 50%;animation:ribbonwave 3.2s ease-in-out infinite;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+@keyframes ribbonwave{0%,100%{transform:translateY(0) rotate(0) skewY(0)}25%{transform:translateY(-2px) rotate(-1.2deg) skewY(-1deg)}75%{transform:translateY(2px) rotate(1deg) skewY(1deg)}}
+@media (max-width:760px){.trust{flex-direction:row;align-items:center}.trust .ribbon{width:96px;margin:0}}
+@media (prefers-reduced-motion:reduce){.trust .ribbon{animation:none}}
