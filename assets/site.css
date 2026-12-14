@@ -302,3 +302,5 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 @media (max-width:900px){.sky-img{height:auto}.sky-img img{height:260px}.sky-card{position:relative;left:auto;bottom:auto;transform:none;margin:-60px auto 0;grid-template-columns:1fr 1fr}.sky-card div:nth-child(3){border-left:0}.bigstats{grid-template-columns:repeat(3,1fr);row-gap:26px}}
 @media (max-width:520px){.bigstats{grid-template-columns:1fr 1fr}.sky-card b{font-size:1.5rem}.sky-card div{padding:16px}}
 @media (prefers-reduced-motion:reduce){.mq>div{animation:none}}
+.sky-img img{object-position:center 55%}.sky-img::after{background:linear-gradient(180deg,transparent 55%,rgba(7,28,54,.25))}
+.sky-img{height:auto}.sky-img img{height:auto;aspect-ratio:1600/440;min-height:300px;object-fit:cover}
