@@ -16,10 +16,38 @@
     function go(n){i=(n+slides.length)%slides.length;
       slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
       dots.forEach(function(d,k){d.classList.toggle('on',k===i);d.setAttribute('aria-current',k===i)});
-      copy.forEach(function(c,k){c.hidden=k!==i});}
+      copy.forEach(function(c,k){c.hidden=k!==i});
+      var a=document.querySelector('.hero .actions');if(a){a.style.animation='none';void a.offsetWidth;a.style.animation=''}}
     function play(){if(!reduce){clearInterval(t);t=setInterval(function(){go(i+1)},6500)}}
     dots.forEach(function(d,k){d.addEventListener('click',function(){go(k);play()})});
     play();
+  }
+
+  // Header shadow on scroll
+  var hd=document.querySelector('.header');
+  if(hd){var hs=function(){hd.classList.toggle('scrolled',window.scrollY>10)};window.addEventListener('scroll',hs,{passive:true});hs();}
+
+  // Auto-reveal extra blocks with a small stagger
+  var rtl=document.documentElement.dir==='rtl';
+  [].forEach.call(document.querySelectorAll('.section .head,.chips a,.band .grid>div,.bigstats>div,.sky-card>div,.kpc,.cta .wrap>*,.split>img'),function(e){if(!e.classList.contains('reveal'))e.classList.add('reveal')});
+  [].forEach.call(document.querySelectorAll('.split>img'),function(e){e.classList.add('zoom')});
+  [].forEach.call(document.querySelectorAll('.split>div.reveal'),function(e){e.classList.add(rtl?'from-r':'from-l')});
+  [].forEach.call(document.querySelectorAll('.grid,.chips,.lgs,.bigstats,.sky-card,.vm'),function(g){
+    var k=0;[].forEach.call(g.children,function(c){if(c.classList.contains('reveal')){c.style.transitionDelay=Math.min(k++,8)*70+'ms'}});
+  });
+  // remove the stagger delay after reveal so hovers stay snappy
+  document.addEventListener('transitionend',function(ev){var t=ev.target;if(t.classList&&t.classList.contains('in')&&!t.classList.contains('done')){t.style.transitionDelay='';t.classList.add('done')}},true);
+
+  // Count-up numbers
+  var reduce2=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countUp(el){var node=null;[].forEach.call(el.childNodes,function(n){if(!node&&/^\s*\d+\s*$/.test(n.textContent))node=n});
+    if(!node||reduce2)return;var end=+node.textContent.trim(),t0=null,set=function(v){node.textContent=v};set(0);
+    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1400,1);set(Math.round(end*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);}
+  var nums=document.querySelectorAll('.bigstats b,.sky-card b');
+  if('IntersectionObserver' in window&&nums.length){
+    var nio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);nio.unobserve(e.target)}})},{threshold:.5});
+    [].forEach.call(nums,function(n){nio.observe(n)});
   }
 
   // Reveal on scroll

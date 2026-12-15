@@ -18,3 +18,8 @@ Then add custom domain `samaoilkw.com` under the Pages project's Custom domains.
 - `_headers` sets CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy and Permissions-Policy on every page.
 - No inline event handlers. The one inline script is allowed by its CSP hash; if you change it, update the hash in `_headers`.
 - Forms have no backend: they open the visitor's email app (mailto), so the site stores and sends no data.
+
+## Arabic version
+- Arabic pages live in `ar/` (same file names, `dir="rtl"`), sharing `assets/`.
+- `assets/rtl.css` holds the right-to-left overrides and the self-hosted IBM Plex Sans Arabic font (`assets/fonts/`).
+- Every page has an EN / عربي switcher in the header that links to the same page in the other language.
