@@ -318,3 +318,43 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 h1,h2,h3,h4{letter-spacing:-.015em}
 h1,h2{font-weight:800}
 .btn,.nav a{letter-spacing:-.005em}
+/* Motion */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09)}}
+@keyframes shine{from{left:-60%}to{left:130%}}
+.hero .slide{animation:kenburns 14s ease-in-out infinite alternate}
+.hero .copy:not([hidden])>*,.hero .actions{animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .copy:not([hidden])>:nth-child(2){animation-delay:.12s}
+.hero .copy:not([hidden])>:nth-child(3){animation-delay:.24s}
+.hero .actions{animation-delay:.36s}
+.banner .wrap>*{animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) both}
+.banner .wrap>:nth-child(2){animation-delay:.12s}.banner .wrap>:nth-child(3){animation-delay:.24s}
+.trust{animation:fadeUp .9s .5s cubic-bezier(.2,.7,.2,1) both}
+.header{transition:box-shadow .3s}
+.header.scrolled{box-shadow:0 8px 24px -10px rgba(10,30,60,.25)}
+.btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(10,30,60,.55)}
+.btn:active{transform:translateY(0)}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);pointer-events:none}
+.btn:hover::after{animation:shine .7s ease}
+.card{transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgba(10,30,60,.06),0 24px 44px -20px rgba(10,30,60,.45)}
+.icon,.icon svg{transition:transform .35s cubic-bezier(.2,.7,.2,1),background-color .3s}
+.card:hover .icon{transform:translateY(-2px) rotate(-6deg);background:var(--blue)}
+.card:hover .icon svg{transform:scale(1.12)}
+.card .more{transition:letter-spacing .2s,color .2s}.card .more:hover{color:var(--navy)}
+.tile{transition:transform .35s}.tile:hover{transform:translateY(-4px)}
+.tile::before{content:"";position:absolute;inset:0;background:inherit;background-size:cover;background-position:center;transition:transform .8s ease}
+.tile:hover::before{transform:scale(1.08)}
+.strip a svg{transition:transform .3s cubic-bezier(.2,.7,.2,1)}.strip a:hover svg{transform:translateY(-3px) scale(1.1)}
+.chips a{transition:transform .25s,border-color .25s,color .25s}.chips a:hover{transform:translateY(-3px)}
+.nav a{transition:color .2s,box-shadow .25s,background-color .2s}
+.nav a:not(.cta-link):hover{box-shadow:inset 0 -3px 0 rgba(242,183,5,.6)}
+.lgc img,.lg img{transition:transform .35s}.lgc:hover img,.lg:hover img{transform:scale(1.06)}
+.footer a{transition:color .2s}
+.js .reveal{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.from-l{transform:translateX(-28px)}.js .reveal.from-r{transform:translateX(28px)}.js .reveal.zoom{transform:scale(.94)}
+.js .reveal.in{opacity:1;transform:none}
+.card.reveal.in:hover{transform:translateY(-6px)}.tile.reveal.in:hover{transform:translateY(-4px)}.chips a.reveal.in:hover,.lgc.reveal.in:hover{transform:translateY(-3px)}
+.js .reveal.in.done{transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s,opacity .3s,color .25s}
+@media (prefers-reduced-motion:reduce){.hero .slide,.hero .copy>*,.hero .actions,.banner .wrap>*,.trust{animation:none!important}.btn:hover::after{animation:none}.card:hover,.tile:hover,.btn:hover{transform:none}.tile:hover::before{transform:none}}
