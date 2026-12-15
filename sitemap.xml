@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://samaoilkw.com/</loc></url>
-  <url><loc>https://samaoilkw.com/about</loc></url>
-  <url><loc>https://samaoilkw.com/agencies</loc></url>
-  <url><loc>https://samaoilkw.com/services</loc></url>
-  <url><loc>https://samaoilkw.com/products</loc></url>
-  <url><loc>https://samaoilkw.com/clients</loc></url>
-  <url><loc>https://samaoilkw.com/partner</loc></url>
-  <url><loc>https://samaoilkw.com/contact</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://samaoilkw.com/</loc><xhtml:link rel="alternate" hreflang="en" href="https://samaoilkw.com/"/><xhtml:link rel="alternate" hreflang="ar" href="https://samaoilkw.com/ar/"/></url>
+  <url><loc>https://samaoilkw.com/about</loc><xhtml:link rel="alternate" hreflang="en" href="https://samaoilkw.com/about"/><xhtml:link rel="alternate" hreflang="ar" href="https://samaoilkw.com/ar/about"/></url>
+  <url><loc>https://samaoilkw.com/agencies</loc><xhtml:link rel="alternate" hreflang="en" href="https://samaoilkw.com/agencies"/><xhtml:link rel="alternate" hreflang="ar" href="https://samaoilkw.com/ar/agencies"/></url>
+  <url><loc>https://samaoilkw.com/services</loc><xhtml:link rel="alternate" hreflang="en" href="https://samaoilkw.com/services"/><xhtml:link rel="alternate" hreflang="ar" href="https://samaoilkw.com/ar/services"/></url>
+  <url><loc>https://samaoilkw.com/products</loc><xhtml:link rel="alternate" hreflang="en" href="https://samaoilkw.com/products"/><xhtml:link rel="alternate" hreflang="ar" href="https://samaoilkw.com/ar/products"/></url>
+  <url><loc>https://samaoilkw.com/clients</loc><xhtml:link rel="alternate" hreflang="en" href="https://samaoilkw.com/clients"/><xhtml:link rel="alternate" hreflang="ar" href="https://samaoilkw.com/ar/clients"/></url>
+  <url><loc>https://samaoilkw.com/partner</loc><xhtml:link rel="alternate" hreflang="en" href="https://samaoilkw.com/partner"/><xhtml:link rel="alternate" hreflang="ar" href="https://samaoilkw.com/ar/partner"/></url>
+  <url><loc>https://samaoilkw.com/contact</loc><xhtml:link rel="alternate" hreflang="en" href="https://samaoilkw.com/contact"/><xhtml:link rel="alternate" hreflang="ar" href="https://samaoilkw.com/ar/contact"/></url>
+  <url><loc>https://samaoilkw.com/ar/</loc><xhtml:link rel="alternate" hreflang="en" href="https://samaoilkw.com/"/><xhtml:link rel="alternate" hreflang="ar" href="https://samaoilkw.com/ar/"/></url>
+  <url><loc>https://samaoilkw.com/ar/about</loc><xhtml:link rel="alternate" hreflang="en" href="https://samaoilkw.com/about"/><xhtml:link rel="alternate" hreflang="ar" href="https://samaoilkw.com/ar/about"/></url>
+  <url><loc>https://samaoilkw.com/ar/agencies</loc><xhtml:link rel="alternate" hreflang="en" href="https://samaoilkw.com/agencies"/><xhtml:link rel="alternate" hreflang="ar" href="https://samaoilkw.com/ar/agencies"/></url>
+  <url><loc>https://samaoilkw.com/ar/services</loc><xhtml:link rel="alternate" hreflang="en" href="https://samaoilkw.com/services"/><xhtml:link rel="alternate" hreflang="ar" href="https://samaoilkw.com/ar/services"/></url>
+  <url><loc>https://samaoilkw.com/ar/products</loc><xhtml:link rel="alternate" hreflang="en" href="https://samaoilkw.com/products"/><xhtml:link rel="alternate" hreflang="ar" href="https://samaoilkw.com/ar/products"/></url>
+  <url><loc>https://samaoilkw.com/ar/clients</loc><xhtml:link rel="alternate" hreflang="en" href="https://samaoilkw.com/clients"/><xhtml:link rel="alternate" hreflang="ar" href="https://samaoilkw.com/ar/clients"/></url>
+  <url><loc>https://samaoilkw.com/ar/partner</loc><xhtml:link rel="alternate" hreflang="en" href="https://samaoilkw.com/partner"/><xhtml:link rel="alternate" hreflang="ar" href="https://samaoilkw.com/ar/partner"/></url>
+  <url><loc>https://samaoilkw.com/ar/contact</loc><xhtml:link rel="alternate" hreflang="en" href="https://samaoilkw.com/contact"/><xhtml:link rel="alternate" hreflang="ar" href="https://samaoilkw.com/ar/contact"/></url>
 </urlset>

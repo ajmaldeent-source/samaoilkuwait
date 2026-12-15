@@ -304,3 +304,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 @media (prefers-reduced-motion:reduce){.mq>div{animation:none}}
 .sky-img img{object-position:center 55%}.sky-img::after{background:linear-gradient(180deg,transparent 55%,rgba(7,28,54,.25))}
 .sky-img{height:auto}.sky-img img{height:auto;aspect-ratio:1600/440;min-height:300px;object-fit:cover}
+/* Language switcher */
+.lang{display:inline-flex;align-items:center;flex:none;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff;font-weight:700;font-size:.82rem;line-height:1}
+.lang a{display:block;padding:7px 11px;border-radius:999px;text-decoration:none;color:var(--muted)}
+.lang a:hover{color:var(--blue)}
+.lang a[aria-current]{background:var(--navy);color:#fff}
+.lang a[lang="ar"]{font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;font-size:.95rem;padding:6px 11px 8px}
+.nav a{white-space:nowrap}
+@media (max-width:1200px){.nav a{padding:10px 8px;font-size:.89rem}.nav .cta-link{padding:10px 12px}.header .wrap{gap:12px}.header .brand small{display:none}}
+@media (max-width:1020px){.lang{margin-inline-start:auto}.menu-btn{order:3}}
