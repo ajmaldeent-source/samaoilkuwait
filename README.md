@@ -46,5 +46,19 @@ Login: any username, with the password from step 3.
 - Privacy: no cookies, no IP addresses stored. Rows older than 180 days are deleted.
 - Cost: fits the free plan for a site this size (Pages Functions free tier is 100,000 requests/day; about 2–3 per page view).
 
+## Blocking AI crawlers and agents
+Two layers keep AI bots off the site. Real people and search engines (Googlebot, Bingbot) are not affected.
+1. **`robots.txt`** tells AI crawlers, assistants and agents (GPTBot, ClaudeBot, PerplexityBot, CCBot, Bytespider, Google-Extended, Applebot-Extended, …) not to fetch anything, and sets `Content-Signal: search=yes, ai-input=no, ai-train=no` for everyone. `_headers` adds `X-Robots-Tag: noai, noimageai`.
+2. **Server block:** `functions/_middleware.js` returns **403** to any request classed as AI (known AI user agents, signed agents via `Signature-Agent`, Cloudflare's verified AI category). `robots.txt` stays readable so bots can see the rules. Blocked hits are logged as AI with status 403 and show as *blocked* on the dashboard. Blocking works even without the D1 database.
+
+Edit the rules in `functions/_lib/blocklist.js`:
+- `BLOCK_PURPOSES`: which kinds of AI to block (training, search, assistant, agent).
+- `ALLOW_AGENTS`: AI names to let through, e.g. `['ChatGPT-User']` so ChatGPT can read a page a user asked about.
+- `EXTRA_BLOCK`: extra User-Agent patterns.
+- New AI crawler names go in `functions/_lib/classify.js` (`AI_AGENTS`) and as a `User-agent:` line in `robots.txt`.
+- Turn blocking off without code: Pages → Settings → Variables → `AI_BLOCK` = `off`, then redeploy.
+
+Limits: bots that fake a normal browser User-Agent are not caught by name. They show on the dashboard as *Automated* or *Unverified*. Images and CSS under `/assets/` skip Functions (cost), so only `robots.txt` covers them.
+
 ### Also worth turning on (no code)
-Cloudflare dashboard → your domain → **AI Crawl Control**: Cloudflare's own view of AI crawler traffic, with per-crawler allow/block.
+Cloudflare dashboard → your domain → **AI Crawl Control** (also **Security → Bots → Block AI bots**): Cloudflare's own AI crawler view and one-click block, enforced at Cloudflare's edge for every file including `/assets/`. It works alongside this code.

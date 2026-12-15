@@ -15,10 +15,10 @@ export async function onRequestGet({ request, env }) {
   await db.prepare('DELETE FROM visits WHERE ts < ?').bind(Date.now() - RETENTION_DAYS * 86400000).run();
 
   const q = (sql, ...args) => db.prepare(sql).bind(...args);
-  const [totals, daily, agents, pages, aiRefs, recent] = await db.batch([
+  const [totals, daily, agents, pages, aiRefs, recent, blocked] = await db.batch([
     q('SELECT cls, COUNT(*) n FROM visits WHERE ts >= ? GROUP BY cls', since),
     q('SELECT day, cls, COUNT(*) n FROM visits WHERE ts >= ? GROUP BY day, cls ORDER BY day', since),
-    q(`SELECT agent, operator, purpose, COUNT(*) n, MAX(ts) last FROM visits
+    q(`SELECT agent, operator, purpose, COUNT(*) n, SUM(status = 403) blocked, MAX(ts) last FROM visits
        WHERE ts >= ? AND cls = 'ai' GROUP BY agent, operator, purpose ORDER BY n DESC LIMIT 25`, since),
     q(`SELECT path,
          SUM(cls='human') human, SUM(cls='ai') ai, SUM(cls='bot') bot,
@@ -26,7 +26,8 @@ export async function onRequestGet({ request, env }) {
        FROM visits WHERE ts >= ? GROUP BY path ORDER BY n DESC LIMIT 25`, since),
     q(`SELECT ref, COUNT(*) n FROM visits WHERE ts >= ? AND ref IS NOT NULL AND cls IN ('human','unverified')
        GROUP BY ref ORDER BY n DESC LIMIT 25`, since),
-    q(`SELECT ts, path, cls, agent, ua, country, ref, dwell FROM visits WHERE ts >= ? ORDER BY ts DESC LIMIT 100`, since),
+    q(`SELECT ts, path, cls, status, agent, ua, country, ref, dwell FROM visits WHERE ts >= ? ORDER BY ts DESC LIMIT 100`, since),
+    q(`SELECT COUNT(*) n FROM visits WHERE ts >= ? AND status = 403`, since),
   ]);
 
   return json({
@@ -37,5 +38,6 @@ export async function onRequestGet({ request, env }) {
     pages: pages.results,
     refs: aiRefs.results,
     recent: recent.results,
+    blocked: (blocked.results[0] || {}).n || 0,
   });
 }

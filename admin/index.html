@@ -34,7 +34,7 @@
 <h2>What the groups mean</h2>
 <dl>
 <dt><i class="sw s1"></i>Human</dt><dd>A real browser ran the page's JavaScript and a person moved the mouse, scrolled with a wheel, tapped or typed.</dd>
-<dt><i class="sw s2"></i>AI</dt><dd>AI crawlers that collect pages for training or AI search (GPTBot, ClaudeBot, PerplexityBot, CCBot, Bytespider…), AI assistants fetching a page because a user asked (ChatGPT-User, Claude-User, Perplexity-User) and signed AI agents (ChatGPT agent).</dd>
+<dt><i class="sw s2"></i>AI</dt><dd>AI crawlers that collect pages for training or AI search (GPTBot, ClaudeBot, PerplexityBot, CCBot, Bytespider…), AI assistants fetching a page because a user asked (ChatGPT-User, Claude-User, Perplexity-User) and signed AI agents (ChatGPT agent). These are refused with HTTP 403 (counted as <em>blocked</em>); the rules are in <code>functions/_lib/blocklist.js</code>.</dd>
 <dt><i class="sw s3"></i>Bot</dt><dd>Search engines (Googlebot, Bingbot), link previews (WhatsApp, LinkedIn), SEO tools, uptime monitors and scripts.</dd>
 <dt><i class="sw s4"></i>Automated</dt><dd>A browser driven by software: it reports automation (webdriver / headless), or it comes from a cloud server network and showed no human input. Many AI agents that browse like a person land here.</dd>
 <dt><i class="sw s5"></i>Unverified</dt><dd>Looks like a normal browser, but no proof of a person: JavaScript did not run, or the visitor left without any input. Usually quick bounces or simple scrapers.</dd>

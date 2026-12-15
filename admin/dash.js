@@ -16,7 +16,7 @@
   function tiles(d){
     var t={},all=0;d.totals.forEach(function(r){t[r.cls]=r.n;all+=r.n});
     var h='<div class="tile" style="--c:#0b2a4f"><small>All page views</small><b>'+fmt(all)+'</b><small>'+d.days+' days</small></div>';
-    CLS.forEach(function(c){var n=t[c[0]]||0;h+='<div class="tile" style="--c:var(--'+c[2]+')"><small>'+c[1]+'</small><b>'+fmt(n)+'</b><small>'+(all?Math.round(n*100/all):0)+'% of views</small></div>'});
+    CLS.forEach(function(c){var n=t[c[0]]||0;h+='<div class="tile" style="--c:var(--'+c[2]+')"><small>'+c[1]+'</small><b>'+fmt(n)+'</b><small>'+(all?Math.round(n*100/all):0)+'% of views'+(c[0]==='ai'?' · '+fmt(d.blocked)+' blocked':'')+'</small></div>'});
     $('tiles').innerHTML=h;
   }
 
@@ -53,10 +53,10 @@
   var PURPOSE={training:'Collects pages to train AI',search:'Builds AI search index',assistant:'Fetched live for a user question',agent:'AI agent browsing'};
   function render(d){
     tiles(d);chart(d);
-    $('agents').innerHTML=table([{h:'Agent',k:'agent'},{h:'Company',k:'operator'},{h:'Why it visits',f:function(r){return esc(PURPOSE[r.purpose]||r.purpose)}},{h:'Views',n:1,f:function(r){return fmt(r.n)}},{h:'Last seen',f:function(r){return when(r.last)}}],d.agents,'No AI visits yet.');
+    $('agents').innerHTML=table([{h:'Agent',k:'agent'},{h:'Company',k:'operator'},{h:'Why it visits',f:function(r){return esc(PURPOSE[r.purpose]||r.purpose)}},{h:'Views',n:1,f:function(r){return fmt(r.n)}},{h:'Blocked',n:1,f:function(r){return fmt(r.blocked)}},{h:'Last seen',f:function(r){return when(r.last)}}],d.agents,'No AI visits yet.');
     $('refs').innerHTML=table([{h:'Came from',f:function(r){return esc(r.ref)+(AIREF.test(r.ref)?' <span class="tag"><i class="sw s2"></i>AI</span>':'')}},{h:'Views',n:1,f:function(r){return fmt(r.n)}}],d.refs,'No referrals yet.');
     $('pages').innerHTML=table([{h:'Page',k:'path'}].concat(CLS.map(function(c){return {h:c[1],n:1,f:function(r){return fmt(r[c[0]])}}})).concat([{h:'Total',n:1,f:function(r){return fmt(r.n)}}]),d.pages);
-    $('recent').innerHTML=table([{h:'Time',f:function(r){return when(r.ts)}},{h:'Page',k:'path'},{h:'Group',f:function(r){return label(r.cls)}},{h:'Who',f:function(r){return esc(r.agent||'')}},{h:'Country',k:'country'},{h:'From',k:'ref'},{h:'Browser / user agent',k:'ua',cl:'ua'}],d.recent);
+    $('recent').innerHTML=table([{h:'Time',f:function(r){return when(r.ts)}},{h:'Page',k:'path'},{h:'Group',f:function(r){return label(r.cls)+(r.status===403?' <span class="tag">Blocked</span>':'')}},{h:'Who',f:function(r){return esc(r.agent||'')}},{h:'Country',k:'country'},{h:'From',k:'ref'},{h:'Browser / user agent',k:'ua',cl:'ua'}],d.recent);
   }
 
   function load(){
