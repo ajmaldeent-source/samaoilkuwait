@@ -21,5 +21,5 @@ Then add custom domain `samaoilkw.com` under the Pages project's Custom domains.
 
 ## Arabic version
 - Arabic pages live in `ar/` (same file names, `dir="rtl"`), sharing `assets/`.
-- `assets/rtl.css` holds the right-to-left overrides and the self-hosted Tajawal font (`assets/fonts/`).
+- `assets/rtl.css` holds the right-to-left overrides and the self-hosted IBM Plex Sans Arabic font (`assets/fonts/`).
 - Every page has an EN / عربي switcher in the header that links to the same page in the other language.
