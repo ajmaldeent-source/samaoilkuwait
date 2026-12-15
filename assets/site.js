@@ -57,6 +57,23 @@
     els.forEach(function(e){io.observe(e)});
   } else els.forEach(function(e){e.classList.add('in')});
 
+  // Visit check (human vs bot / AI). Sends no personal data: only the page's random
+  // visit id, whether the browser reports automation, whether a real person moved,
+  // scrolled, tapped or typed, and how long the page was open.
+  var vid=document.documentElement.getAttribute('data-v');
+  if(vid&&window.fetch){
+    var t0=Date.now(),act=0,moves=0,sent=0,
+      wd=!!(navigator.webdriver||window.callPhantom||window._phantom||window.__nightmare||document.documentElement.getAttribute('webdriver')||/Headless/.test(navigator.userAgent)||(navigator.languages&&navigator.languages.length===0));
+    var send=function(){var body=JSON.stringify({id:vid,wd:wd,act:act,t:Date.now()-t0});
+      if(navigator.sendBeacon){navigator.sendBeacon('/api/v',new Blob([body],{type:'application/json'}))}
+      else{fetch('/api/v',{method:'POST',body:body,keepalive:true,headers:{'content-type':'application/json'}})}};
+    var human=function(e){if(!e.isTrusted)return;if(e.type==='pointermove'&&++moves<3)return;
+      if(!act){act=1;if(sent<2){sent++;send()}}};
+    ['pointermove','pointerdown','keydown','touchstart','wheel'].forEach(function(n){window.addEventListener(n,human,{passive:true,capture:true})});
+    setTimeout(function(){if(!sent){sent++;send()}},1500);
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')send()});
+  }
+
   // Contact / partner forms -> mailto
   [].forEach.call(document.querySelectorAll('form[data-mailto]'),function(f){
     f.addEventListener('submit',function(ev){ev.preventDefault();

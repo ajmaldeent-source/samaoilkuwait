@@ -17,9 +17,34 @@ Then add custom domain `samaoilkw.com` under the Pages project's Custom domains.
 ## Security
 - `_headers` sets CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy and Permissions-Policy on every page.
 - No inline event handlers. The one inline script is allowed by its CSP hash; if you change it, update the hash in `_headers`.
-- Forms have no backend: they open the visitor's email app (mailto), so the site stores and sends no data.
+- Forms have no backend: they open the visitor's email app (mailto). The only data stored is the anonymous visit log described below.
 
 ## Arabic version
 - Arabic pages live in `ar/` (same file names, `dir="rtl"`), sharing `assets/`.
 - `assets/rtl.css` holds the right-to-left overrides and the self-hosted IBM Plex Sans Arabic font (`assets/fonts/`).
 - Every page has an EN / عربي switcher in the header that links to the same page in the other language.
+
+## Visitor tracking: humans vs AI
+Shows which page views come from people and which from AI crawlers, AI agents and other bots.
+Dashboard: `https://samaoilkw.com/admin/` (password protected).
+
+### One-time setup in Cloudflare (about 5 minutes)
+1. **Create the database:** Cloudflare dashboard → Storage & Databases → D1 → Create → name it `samaoilkw-visits`. Leave it empty; the table is created automatically.
+2. **Bind it to the site:** Workers & Pages → `samaoilkuwait` → Settings → Bindings → Add → D1 database → Variable name `DB` → pick `samaoilkw-visits`. Do this for **Production** (and Preview if you want to test on preview links).
+3. **Set the dashboard password:** same Settings page → Variables and Secrets → Add → Type **Secret**, name `DASHBOARD_PASSWORD`, value = your password.
+4. **Redeploy** (Deployments → latest → Retry deployment) so the new settings take effect.
+
+Until step 1–2 is done, the site works normally and simply logs nothing.
+Login: any username, with the password from step 3.
+
+### How it works
+- `functions/_middleware.js` runs on every page request (assets are excluded by `_routes.json`). It classifies the request and saves one row to D1: time, page, user agent, country, network name, referrer site, and the group. It also adds a random visit id to the page (`<html data-v>`).
+- `assets/site.js` sends a tiny beacon to `/api/v` with that id: did JavaScript run, does the browser report automation (`navigator.webdriver`, headless), and did a real person move the mouse, wheel-scroll, tap or type.
+- Groups: **Human** (JS ran + real input), **AI** (known AI crawlers/assistants/agents by user agent, or signed agents via the `Signature-Agent` header), **Bot** (search engines, link previews, SEO tools, scripts), **Automated** (webdriver/headless, or browser from a cloud network with no human input), **Unverified** (browser UA but no proof of a person yet).
+- AI list: `functions/_lib/classify.js` (`AI_AGENTS`). Add new crawler names there.
+- Note: `Google-Extended` and `Applebot-Extended` are robots.txt tokens only; Google and Apple crawl as Googlebot/Applebot, which show as **Bot**.
+- Privacy: no cookies, no IP addresses stored. Rows older than 180 days are deleted.
+- Cost: fits the free plan for a site this size (Pages Functions free tier is 100,000 requests/day; about 2–3 per page view).
+
+### Also worth turning on (no code)
+Cloudflare dashboard → your domain → **AI Crawl Control**: Cloudflare's own view of AI crawler traffic, with per-crawler allow/block.

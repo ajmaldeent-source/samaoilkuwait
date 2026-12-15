@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Visits: humans vs AI | Sama</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/admin/dash.css">
+</head>
+<body>
+<header><div class="wrap"><strong>Sama website visits</strong><span>Humans vs AI and bots</span>
+<label>Period <select id="days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="180">Last 180 days</option></select></label></div></header>
+<main class="wrap">
+<p id="msg" class="msg" hidden></p>
+<section class="tiles" id="tiles" aria-label="Totals"></section>
+
+<section class="card">
+<h2>Page views per day</h2>
+<div class="legend" id="legend"></div>
+<div class="chart" id="chart"></div>
+<details><summary>Show as table</summary><div id="daytable"></div></details>
+</section>
+
+<div class="two">
+<section class="card"><h2>Top AI crawlers and agents</h2><div id="agents"></div></section>
+<section class="card"><h2>Visitors arriving from other sites</h2><p class="note">People who clicked a link. AI sites (ChatGPT, Perplexity, Claude, Gemini, Copilot) are marked.</p><div id="refs"></div></section>
+</div>
+
+<section class="card"><h2>Top pages</h2><div id="pages"></div></section>
+<section class="card"><h2>Latest 100 visits</h2><div id="recent"></div></section>
+
+<section class="card help">
+<h2>What the groups mean</h2>
+<dl>
+<dt><i class="sw s1"></i>Human</dt><dd>A real browser ran the page's JavaScript and a person moved the mouse, scrolled with a wheel, tapped or typed.</dd>
+<dt><i class="sw s2"></i>AI</dt><dd>AI crawlers that collect pages for training or AI search (GPTBot, ClaudeBot, PerplexityBot, CCBot, Bytespider…), AI assistants fetching a page because a user asked (ChatGPT-User, Claude-User, Perplexity-User) and signed AI agents (ChatGPT agent).</dd>
+<dt><i class="sw s3"></i>Bot</dt><dd>Search engines (Googlebot, Bingbot), link previews (WhatsApp, LinkedIn), SEO tools, uptime monitors and scripts.</dd>
+<dt><i class="sw s4"></i>Automated</dt><dd>A browser driven by software: it reports automation (webdriver / headless), or it comes from a cloud server network and showed no human input. Many AI agents that browse like a person land here.</dd>
+<dt><i class="sw s5"></i>Unverified</dt><dd>Looks like a normal browser, but no proof of a person: JavaScript did not run, or the visitor left without any input. Usually quick bounces or simple scrapers.</dd>
+</dl>
+<p class="note">No cookies and no IP addresses are stored. Data older than 180 days is deleted automatically.</p>
+</section>
+</main>
+<div id="tip" class="tip" hidden></div>
+<script src="/admin/dash.js" defer></script>
+</body>
+</html>
