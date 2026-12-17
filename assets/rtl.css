@@ -38,3 +38,7 @@ html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{line-height:1.35!import
 [dir="rtl"] .agency .flag{white-space:nowrap}
 [dir="rtl"] input[type="email"],[dir="rtl"] input[name="phone"]{direction:ltr;text-align:right}
 @media (max-width:480px){[dir="rtl"] .brand b{font-size:.95rem}}
+
+/* Mirror the hero/banner shade so the dark side sits behind the right-aligned text */
+[dir="rtl"] .hero::after{background:linear-gradient(260deg,rgba(7,28,54,.82) 0%,rgba(11,42,79,.45) 45%,rgba(11,42,79,0) 75%)}
+[dir="rtl"] .banner::after{background:linear-gradient(260deg,rgba(7,28,54,.85) 0%,rgba(11,42,79,.45) 55%,rgba(11,42,79,.1) 100%)}
