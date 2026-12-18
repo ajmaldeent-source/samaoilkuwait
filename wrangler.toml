@@ -12,5 +12,5 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"                       # used in code as env.DB
 database_name = "sama-enquiries"
-database_id = "REPLACE-WITH-YOUR-D1-DATABASE-ID"   # from: npx wrangler d1 create sama-enquiries
+database_id = "cf41087f-19d0-444a-9913-5365664819eb"   # from: npx wrangler d1 create sama-enquiries
 migrations_dir = "migrations"
