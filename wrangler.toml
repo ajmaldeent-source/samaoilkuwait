@@ -1,0 +1,16 @@
+# Wrangler config for LOCAL development and D1 commands.
+#
+# Production bindings (D1 database "DB", ADMIN_PASSWORD secret) are set in the
+# Cloudflare dashboard on the Pages project. This file deliberately has no
+# `pages_build_output_dir`, so Cloudflare Pages ignores it during Git deploys
+# and a missing/placeholder database_id can never break a deploy.
+# See README.md → "Contact enquiries (D1)".
+
+name = "samaoilkw"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"                       # used in code as env.DB
+database_name = "sama-enquiries"
+database_id = "REPLACE-WITH-YOUR-D1-DATABASE-ID"   # from: npx wrangler d1 create sama-enquiries
+migrations_dir = "migrations"

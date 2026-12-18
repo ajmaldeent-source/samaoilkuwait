@@ -359,3 +359,11 @@ h1,h2{font-weight:800}
 .card.reveal.in:hover{transform:translateY(-6px)}.tile.reveal.in:hover{transform:translateY(-4px)}.chips a.reveal.in:hover,.lgc.reveal.in:hover{transform:translateY(-3px)}
 .js .reveal.in.done{transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s,opacity .3s,color .25s}
 @media (prefers-reduced-motion:reduce){.hero .slide,.hero .copy>*,.hero .actions,.banner .wrap>*,.trust{animation:none!important}.btn:hover::after{animation:none}.card:hover,.tile:hover,.btn:hover{transform:none}.tile:hover::before{transform:none}}
+/* Contact form: spam trap + status messages */
+.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.form-msg{display:none;margin:14px 0 0;padding:12px 14px;border-radius:10px;font-weight:600;font-size:.95rem}
+.form-msg.show,.form-msg:target{display:block}
+.form-msg.ok{background:#e8f6ee;color:#14532d;border:1px solid #b7e2c6}
+.form-msg.err{background:#fdecec;color:#7f1d1d;border:1px solid #f3c0c0}
+.form-msg a{color:inherit;text-decoration:underline}
+button[disabled]{opacity:.6;cursor:progress}

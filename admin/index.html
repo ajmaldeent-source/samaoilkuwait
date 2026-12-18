@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Enquiries | Sama admin</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.jpg" alt="" width="40" height="40"><span><b>Sama Oil Field Supply</b><small>Website enquiries</small></span></a>
+  <button class="btn ghost" id="refresh" type="button">Refresh</button>
+ </div>
+</header>
+<main class="wrap">
+ <div class="bar">
+  <nav class="tabs" aria-label="Filter by status">
+   <button type="button" data-status="inbox" class="on">Inbox <i data-count="inbox"></i></button>
+   <button type="button" data-status="new">New <i data-count="new"></i></button>
+   <button type="button" data-status="read">Read <i data-count="read"></i></button>
+   <button type="button" data-status="handled">Handled <i data-count="handled"></i></button>
+   <button type="button" data-status="spam">Spam <i data-count="spam"></i></button>
+   <button type="button" data-status="all">All</button>
+  </nav>
+  <form class="search" id="search" role="search">
+   <label class="sr" for="q">Search enquiries</label>
+   <input id="q" type="search" placeholder="Search name, email, company, message">
+   <button class="btn ghost" id="export" type="button">Export CSV</button>
+  </form>
+ </div>
+ <p class="status" id="status" role="status"></p>
+ <ol class="list" id="list"></ol>
+ <p class="more"><button class="btn ghost" id="more" type="button" hidden>Load more</button></p>
+</main>
+<template id="item">
+ <li class="item">
+  <div class="head">
+   <div><b class="name"></b> <span class="company"></span></div>
+   <div class="meta"><span class="pill"></span> <time></time></div>
+  </div>
+  <div class="contact"><a class="email"></a> <a class="phone"></a> <span class="topic"></span> <span class="lang"></span></div>
+  <p class="msg"></p>
+  <div class="actions">
+   <a class="btn gold reply">Reply by email</a>
+   <button type="button" class="btn ghost" data-set="read">Mark read</button>
+   <button type="button" class="btn ghost" data-set="handled">Mark handled</button>
+   <button type="button" class="btn ghost" data-set="new">Mark new</button>
+   <button type="button" class="btn ghost" data-set="spam">Spam</button>
+   <button type="button" class="btn danger" data-delete>Delete</button>
+  </div>
+ </li>
+</template>
+<script src="/admin/admin.js" defer></script>
+</body>
+</html>

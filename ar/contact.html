@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <meta property="og:locale" content="ar_KW"><meta property="og:type" content="website"><meta property="og:title" content="اتصل بنا | سما لتوريد لوازم حفر آبار النفط">
 <meta property="og:description" content="تواصلوا مع شركة سما لتوريد لوازم حفر آبار النفط في الري، الكويت. راسلوا فريق المبيعات للحصول على عروض الأسعار."><meta property="og:image" content="https://samaoilkw.com/assets/hero-refinery.jpg">
-<link rel="stylesheet" href="../assets/site.css?v=2647a9bb"><link rel="stylesheet" href="../assets/rtl.css?v=b39dac8b">
+<link rel="stylesheet" href="../assets/site.css?v=f6227b7c"><link rel="stylesheet" href="../assets/rtl.css?v=b39dac8b">
 <script>document.documentElement.className+=" js"</script>
 </head>
 <body id="top">
@@ -46,7 +46,9 @@
   
   <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.6 2.1-.8 1.3L11 13V7h2z"/></svg></div><div><h3>ساعات العمل</h3><p>الأحد – الخميس، 8:00 ص – 5:00 م</p></div></div>
  </div>
- <form data-mailto="sales@sajakw.com" data-subject="استفسار من الموقع الإلكتروني" class="card" style="transform:none">
+ <form action="/api/enquiry" method="post" data-api="/api/enquiry" data-mailto="sales@sajakw.com" data-subject="استفسار من الموقع الإلكتروني" class="card" style="transform:none">
+  <input type="hidden" name="lang" value="ar"><input type="hidden" name="ts" value="">
+  <div class="hp" aria-hidden="true"><label for="c0">اترك هذا الحقل فارغًا</label><input id="c0" name="website" tabindex="-1" autocomplete="off"></div>
   <h2 style="margin:0 0 18px;color:var(--navy)">أرسلوا استفسارًا</h2>
   <div class="row"><div class="field"><label for="c1">الاسم الكامل</label><input id="c1" name="name" data-label="الاسم" required></div>
   <div class="field"><label for="c2">الشركة</label><input id="c2" name="company" data-label="الشركة"></div></div>
@@ -55,7 +57,9 @@
   <div class="field"><label for="c5">الموضوع</label><select id="c5" name="topic" data-label="الموضوع"><option>طلب عرض سعر</option><option>استفسار عن منتج</option><option>شراكة</option><option>أخرى</option></select></div>
   <div class="field"><label for="c6">الرسالة</label><textarea id="c6" name="message" rows="5" data-label="الرسالة" required></textarea></div>
   <button class="btn btn-gold" type="submit">إرسال الرسالة</button>
-  <p class="note">يُفتح تطبيق البريد الإلكتروني لديكم مع رسالتكم جاهزة للإرسال.</p>
+  <p class="note">يصل استفساركم مباشرة إلى فريق المبيعات.</p>
+  <p class="form-msg ok" id="sent" role="status" tabindex="-1">شكرًا لكم. تم إرسال استفساركم وسيرد عليكم فريق المبيعات قريبًا.</p>
+  <p class="form-msg err" id="send-error" role="alert" tabindex="-1">عذرًا، تعذّر إرسال رسالتكم. يرجى مراسلتنا مباشرة على <a href="mailto:sales@sajakw.com">sales@sajakw.com</a>.</p>
  </form>
 </div></section>
 <section class="section soft" style="padding-top:0;background:#fff"><div class="wrap">
@@ -101,6 +105,6 @@
  <div class="legal"><span>© <span id="year">2026</span> شركة سما لتوريد لوازم حفر آبار النفط. جميع الحقوق محفوظة.</span><span>samaoilkw.com</span></div>
 </div></footer>
 <a class="totop" href="#top" aria-label="العودة إلى الأعلى">↑</a>
-<script src="../assets/site.js?v=9c4511cc" defer></script>
+<script src="../assets/site.js?v=5229b57e" defer></script>
 </body>
 </html>

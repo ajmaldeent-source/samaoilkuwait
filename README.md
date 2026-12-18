@@ -17,9 +17,62 @@ Then add custom domain `samaoilkw.com` under the Pages project's Custom domains.
 ## Security
 - `_headers` sets CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy and Permissions-Policy on every page.
 - No inline event handlers. The one inline script is allowed by its CSP hash; if you change it, update the hash in `_headers`.
-- Forms have no backend: they open the visitor's email app (mailto), so the site stores and sends no data.
+- The contact form posts to `/api/enquiry` and is saved in a Cloudflare D1 database (see below). If that service is down, it falls back to opening the visitor's email app. The partner form still uses mailto.
+- The admin page and admin API are behind a password (`ADMIN_PASSWORD` secret) and send `noindex` / `no-store`.
 
 ## Arabic version
 - Arabic pages live in `ar/` (same file names, `dir="rtl"`), sharing `assets/`.
 - `assets/rtl.css` holds the right-to-left overrides and the self-hosted IBM Plex Sans Arabic font (`assets/fonts/`).
 - Every page has an EN / عربي switcher in the header that links to the same page in the other language.
+
+## Contact enquiries (D1)
+
+The contact form (English and Arabic) saves each enquiry into a Cloudflare D1 database.
+The owner reads them at **https://samaoilkw.com/admin/**.
+
+### What's where
+| Path | What it does |
+|---|---|
+| `migrations/0001_enquiries.sql` | D1 table `enquiries` (name, email, phone, company, topic, message, created_at, status new/read/handled/spam) |
+| `functions/api/enquiry.js` | `POST /api/enquiry`, public. Saves an enquiry. Honeypot field, 3-second minimum fill time, field limits, max 5 per visitor IP per hour |
+| `functions/api/admin/enquiries/index.js` | `GET /api/admin/enquiries?status=&q=&limit=&offset=`, lists newest first |
+| `functions/api/admin/enquiries/[id].js` | `PATCH` (change status) and `DELETE` one enquiry |
+| `functions/admin/_middleware.js`, `functions/api/admin/_middleware.js` | Password check (HTTP Basic auth) for the admin page and API |
+| `admin/` | Admin page (list, filter, search, mark read/handled/spam, reply by email, CSV export) |
+| `lib/http.js` | Shared helpers (auth, JSON) |
+| `wrangler.toml` | For local dev and `wrangler d1` commands only. Cloudflare Pages ignores it on Git deploys |
+
+### One-time setup in Cloudflare (by hand)
+You need Node.js 18+ on your computer. Run these in the repo folder.
+
+1. **Log in:** `npx wrangler login`
+2. **Create the database:** `npx wrangler d1 create sama-enquiries`
+   Copy the `database_id` it prints into `wrangler.toml` (replace `REPLACE-WITH-YOUR-D1-DATABASE-ID`). The id is not secret.
+3. **Create the table:** `npx wrangler d1 migrations apply sama-enquiries --remote`
+4. **Bind the database to the site:** Cloudflare dashboard → Workers & Pages → your Pages project → Settings → Bindings → Add → **D1 database**.
+   Variable name: `DB` · Database: `sama-enquiries`. Do it for **Production** (and Preview if you use preview deploys).
+5. **Set the admin password:** same project → Settings → Variables and Secrets → Add → Type **Secret**,
+   name `ADMIN_PASSWORD`, value: a long password. (Or: `npx wrangler pages secret put ADMIN_PASSWORD --project-name <your-pages-project>`.)
+   Optional: a plain variable `ADMIN_USER` to change the user name (default `admin`).
+6. **Redeploy:** Deployments → latest → Retry deployment (bindings and secrets only apply to new deployments).
+7. **Check:** send a test message from `/contact.html`, then open `/admin/` and sign in with `admin` + your password.
+
+Until steps 2–6 are done the form keeps working: the API answers "not configured" and the form opens the visitor's email app instead.
+
+### Local testing
+```sh
+cp .dev.vars.example .dev.vars        # sets ADMIN_PASSWORD=change-me for local use
+npx wrangler d1 migrations apply sama-enquiries --local
+npx wrangler pages dev . --d1 DB=<database_id from wrangler.toml>
+# open http://localhost:8788/contact.html and http://localhost:8788/admin/  (admin / change-me)
+```
+
+### Useful commands
+```sh
+# Count enquiries in production
+npx wrangler d1 execute sama-enquiries --remote --command "SELECT status, COUNT(*) FROM enquiries GROUP BY status"
+# Add future schema changes as migrations/0002_*.sql, then:
+npx wrangler d1 migrations apply sama-enquiries --remote
+```
+
+Notes: there is no email notification yet; check `/admin/` for new enquiries. To log out of the admin page, close the browser (Basic auth).

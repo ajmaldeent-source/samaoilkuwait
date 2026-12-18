@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Contact us | Sama Oil Field Supply">
 <meta property="og:description" content="Contact Sama Company for Supply Oil Field & Drilling in Al Rai, Kuwait. Email our sales team for quotations."><meta property="og:image" content="https://samaoilkw.com/assets/hero-refinery.jpg">
-<link rel="stylesheet" href="assets/site.css?v=2647a9bb">
+<link rel="stylesheet" href="assets/site.css?v=f6227b7c">
 <script>document.documentElement.className+=" js"</script>
 </head>
 <body id="top">
@@ -46,7 +46,9 @@
   
   <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.6 2.1-.8 1.3L11 13V7h2z"/></svg></div><div><h3>Working hours</h3><p>Sun – Thu, 8:00 AM – 5:00 PM</p></div></div>
  </div>
- <form data-mailto="sales@sajakw.com" data-subject="Enquiry from website" class="card" style="transform:none">
+ <form action="/api/enquiry" method="post" data-api="/api/enquiry" data-mailto="sales@sajakw.com" data-subject="Enquiry from website" class="card" style="transform:none">
+  <input type="hidden" name="lang" value="en"><input type="hidden" name="ts" value="">
+  <div class="hp" aria-hidden="true"><label for="c0">Leave this field empty</label><input id="c0" name="website" tabindex="-1" autocomplete="off"></div>
   <h2 style="margin:0 0 18px;color:var(--navy)">Send an enquiry</h2>
   <div class="row"><div class="field"><label for="c1">Full name</label><input id="c1" name="name" data-label="Name" required></div>
   <div class="field"><label for="c2">Company</label><input id="c2" name="company" data-label="Company"></div></div>
@@ -55,7 +57,9 @@
   <div class="field"><label for="c5">Subject</label><select id="c5" name="topic" data-label="Topic"><option>Request a quotation</option><option>Product enquiry</option><option>Partnership</option><option>Other</option></select></div>
   <div class="field"><label for="c6">Message</label><textarea id="c6" name="message" rows="5" data-label="Message" required></textarea></div>
   <button class="btn btn-gold" type="submit">Send message</button>
-  <p class="note">This opens your email app with your message ready to send.</p>
+  <p class="note">Your enquiry goes straight to our sales team.</p>
+  <p class="form-msg ok" id="sent" role="status" tabindex="-1">Thank you. Your enquiry has been sent. Our sales team will reply soon.</p>
+  <p class="form-msg err" id="send-error" role="alert" tabindex="-1">Sorry, your message could not be sent. Please email <a href="mailto:sales@sajakw.com">sales@sajakw.com</a> directly.</p>
  </form>
 </div></section>
 <section class="section soft" style="padding-top:0;background:#fff"><div class="wrap">
@@ -101,6 +105,6 @@
  <div class="legal"><span>© <span id="year">2026</span> Sama Company for Supply Oil Field & Drilling. All rights reserved.</span><span>samaoilkw.com</span></div>
 </div></footer>
 <a class="totop" href="#top" aria-label="Back to top">↑</a>
-<script src="assets/site.js?v=9c4511cc" defer></script>
+<script src="assets/site.js?v=5229b57e" defer></script>
 </body>
 </html>

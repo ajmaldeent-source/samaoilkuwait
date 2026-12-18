@@ -57,12 +57,33 @@
     els.forEach(function(e){io.observe(e)});
   } else els.forEach(function(e){e.classList.add('in')});
 
-  // Contact / partner forms -> mailto
-  [].forEach.call(document.querySelectorAll('form[data-mailto]'),function(f){
-    f.addEventListener('submit',function(ev){ev.preventDefault();
-      var to=f.getAttribute('data-mailto'),subj=f.getAttribute('data-subject')||'Website enquiry',lines=[];
-      [].forEach.call(f.elements,function(el){if(el.name&&el.value)lines.push(el.getAttribute('data-label')+': '+el.value)});
-      window.location.href='mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
+  // Forms -> email app (mailto). Used by the partner form, and by the contact form as a fallback.
+  function mailto(f){
+    var to=f.getAttribute('data-mailto'),subj=f.getAttribute('data-subject')||'Website enquiry',lines=[];
+    [].forEach.call(f.elements,function(el){if(el.name&&el.value&&el.getAttribute('data-label'))lines.push(el.getAttribute('data-label')+': '+el.value)});
+    window.location.href='mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
+  }
+  [].forEach.call(document.querySelectorAll('form[data-mailto]:not([data-api])'),function(f){
+    f.addEventListener('submit',function(ev){ev.preventDefault();mailto(f)});
+  });
+
+  // Contact form -> /api/enquiry (saved for the sales team). Falls back to mailto if the service is down.
+  [].forEach.call(document.querySelectorAll('form[data-api]'),function(f){
+    var ts=f.querySelector('input[name="ts"]'),btn=f.querySelector('button[type="submit"]');
+    var ok=f.querySelector('.form-msg.ok'),err=f.querySelector('.form-msg.err');
+    if(ts)ts.value=Date.now();
+    function show(el){[ok,err].forEach(function(m){if(m)m.classList.toggle('show',m===el)});if(el)el.focus()}
+    f.addEventListener('submit',function(ev){
+      if(!window.fetch||!window.FormData)return; // plain form post
+      ev.preventDefault();show(null);btn.disabled=true;
+      fetch(f.getAttribute('data-api'),{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
+        .then(function(r){
+          if(r.ok){f.reset();if(ts)ts.value=Date.now();show(ok);return}
+          if(r.status>=500||r.status===404)throw new Error('unavailable');
+          show(err);
+        })
+        .catch(function(){if(f.getAttribute('data-mailto'))mailto(f);else show(err)})
+        .then(function(){btn.disabled=false});
     });
   });
 })();
