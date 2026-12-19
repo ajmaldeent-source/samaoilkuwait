@@ -7,11 +7,18 @@
 
   var y=document.getElementById('year'),Y=new Date().getFullYear();if(y)y.textContent=Y;[].forEach.call(document.querySelectorAll('[data-since]'),function(e){e.textContent=Y-(+e.getAttribute('data-since'))});
 
-  // Hero video (reduced motion: stay on the poster image)
+  // Hero video: always play (muted). If the browser blocks autoplay
+  // (e.g. phone power-saving mode), start it on the first tap or scroll.
   var hv=document.querySelector('.hero-video');
   if(hv){
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){hv.pause();hv.removeAttribute('autoplay')}
-    else{var p=hv.play&&hv.play();if(p&&p.catch)p.catch(function(){})}
+    hv.muted=true;
+    var kick=function(){var p=hv.play&&hv.play();if(p&&p.catch)p.catch(function(){})};
+    var evs=['touchstart','pointerdown','scroll','keydown'];
+    var once=function(){if(!hv.paused)return;kick()};
+    evs.forEach(function(n){window.addEventListener(n,once,{passive:true})});
+    hv.addEventListener('playing',function(){evs.forEach(function(n){window.removeEventListener(n,once)})});
+    document.addEventListener('visibilitychange',function(){if(!document.hidden&&hv.paused)kick()});
+    kick();
   }
 
   // Hero slideshow
