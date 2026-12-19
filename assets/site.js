@@ -7,6 +7,13 @@
 
   var y=document.getElementById('year'),Y=new Date().getFullYear();if(y)y.textContent=Y;[].forEach.call(document.querySelectorAll('[data-since]'),function(e){e.textContent=Y-(+e.getAttribute('data-since'))});
 
+  // Hero video: hide the photo slides under it once it plays (photos stay as the fallback)
+  var hv=document.querySelector('.hero-video');
+  if(hv){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){hv.pause();hv.removeAttribute('autoplay')}
+    else{hv.addEventListener('playing',function(){hv.parentNode.classList.add('video-on')});var p=hv.play&&hv.play();if(p&&p.catch)p.catch(function(){})}
+  }
+
   // Hero slideshow
   var slides=[].slice.call(document.querySelectorAll('.hero .slide'));
   var dots=[].slice.call(document.querySelectorAll('.hero-dots button'));
