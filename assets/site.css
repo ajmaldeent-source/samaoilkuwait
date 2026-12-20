@@ -373,7 +373,7 @@ button[disabled]{opacity:.6;cursor:progress}
 @media (max-width:900px){.sky-card{grid-template-columns:repeat(3,1fr)}.sky-card div:nth-child(3){border-left:1px solid rgba(11,42,79,.15)}}
 @media (max-width:520px){.sky-card div{padding:14px 12px}.sky-card span{font-size:.8rem}}
 /* Round trust seal */
-.trust.seal{display:block;width:150px;height:150px;max-width:none;padding:0;border:0;border-radius:50%;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.6)}
+.trust.seal{display:block;width:200px;height:200px;max-width:none;padding:0;border:0;border-radius:50%;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.6)}
 .trust.seal svg{display:block;width:100%;height:100%;font-family:inherit}
 .trust.seal .yrs{font-family:inherit}
-@media (max-width:760px){.trust.seal{width:104px;height:104px;top:auto;bottom:14px;right:12px;left:auto}}
+@media (max-width:760px){.trust.seal{width:120px;height:120px;top:12px;bottom:auto;right:12px;left:auto}}
