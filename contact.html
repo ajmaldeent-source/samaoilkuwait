@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Contact us | Sama Oil Field Supply">
 <meta property="og:description" content="Contact Sama Company for Supply Oil Field & Drilling in Al Rai, Kuwait. Email our sales team for quotations."><meta property="og:image" content="https://samaoilkw.com/assets/hero-refinery.jpg">
-<link rel="stylesheet" href="assets/site.css?v=9be4e66b">
+<link rel="stylesheet" href="assets/site.css?v=d60af9a2">
 <script>document.documentElement.className+=" js"</script>
 </head>
 <body id="top">
@@ -46,16 +46,17 @@
   
   <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><div><h3>Working hours</h3><p>Sun – Thu, 8:00 AM – 5:00 PM</p></div></div>
  </div>
- <form action="/api/enquiry" method="post" data-api="/api/enquiry" data-mailto="sales@sajakw.com" data-subject="Enquiry from website" class="card" style="transform:none">
+ <form action="/api/enquiry" method="post" data-api="/api/enquiry" data-mailto="sales@sajakw.com" data-subject="Enquiry from website" data-msg-required="Please fill in this field." data-msg-email="Please enter a valid email address, like name@company.com." data-msg-phone="Please enter a valid phone number (digits, spaces, + and - only)." data-msg-short="Please write a little more." data-msg-invalid="Please check this field. Links and symbols like &lt; &gt; are not allowed." data-msg-captcha="Please complete the security check above the button." data-msg-rate="Too many messages from your connection. Please try again in an hour, or email sales@sajakw.com." class="card" style="transform:none">
   <input type="hidden" name="lang" value="en"><input type="hidden" name="ts" value="">
   <div class="hp" aria-hidden="true"><label for="c0">Leave this field empty</label><input id="c0" name="website" tabindex="-1" autocomplete="off"></div>
   <h2 style="margin:0 0 18px;color:var(--navy)">Send an enquiry</h2>
-  <div class="row"><div class="field"><label for="c1">Full name</label><input id="c1" name="name" data-label="Name" required></div>
-  <div class="field"><label for="c2">Company</label><input id="c2" name="company" data-label="Company"></div></div>
-  <div class="row"><div class="field"><label for="c3">Email</label><input id="c3" type="email" name="email" data-label="Email" required></div>
-  <div class="field"><label for="c4">Phone</label><input id="c4" name="phone" data-label="Phone"></div></div>
+  <div class="row"><div class="field"><label for="c1">Full name</label><input id="c1" name="name" maxlength="120" minlength="2" autocomplete="name" data-label="Name" required></div>
+  <div class="field"><label for="c2">Company</label><input id="c2" name="company" maxlength="160" autocomplete="organization" data-label="Company"></div></div>
+  <div class="row"><div class="field"><label for="c3">Email</label><input id="c3" type="email" name="email" maxlength="200" autocomplete="email" data-label="Email" required></div>
+  <div class="field"><label for="c4">Phone</label><input id="c4" name="phone" maxlength="40" autocomplete="tel" inputmode="tel" data-label="Phone"></div></div>
   <div class="field"><label for="c5">Subject</label><select id="c5" name="topic" data-label="Topic"><option>Request a quotation</option><option>Product enquiry</option><option>Partnership</option><option>Other</option></select></div>
-  <div class="field"><label for="c6">Message</label><textarea id="c6" name="message" rows="5" data-label="Message" required></textarea></div>
+  <div class="field"><label for="c6">Message</label><textarea id="c6" name="message" maxlength="5000" minlength="10" rows="5" data-label="Message" required></textarea></div>
+  <div class="ts-box" aria-label="Security check" hidden></div>
   <button class="btn btn-gold" type="submit">Send message</button>
   <p class="note">Your enquiry goes straight to our sales team.</p>
   <p class="form-msg ok" id="sent" role="status" tabindex="-1">Thank you. Your enquiry has been sent. Our sales team will reply soon.</p>
@@ -104,6 +105,6 @@
  <div class="legal"><span>© <span id="year">2026</span> Sama Company for Supply Oil Field & Drilling. All rights reserved.</span><span>samaoilkw.com</span></div>
 </div></footer>
 <a class="totop" href="#top" aria-label="Back to top">↑</a>
-<script src="assets/site.js?v=f04aca3c" defer></script>
+<script src="assets/site.js?v=f301ef8e" defer></script>
 </body>
 </html>

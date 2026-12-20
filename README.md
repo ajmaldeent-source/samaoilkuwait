@@ -34,7 +34,8 @@ The owner reads them at **https://samaoilkw.com/admin/**.
 | Path | What it does |
 |---|---|
 | `migrations/0001_enquiries.sql` | D1 table `enquiries` (name, email, phone, company, topic, message, created_at, status new/read/handled/spam) |
-| `functions/api/enquiry.js` | `POST /api/enquiry`, public. Saves an enquiry. Honeypot field, 3-second minimum fill time, field limits, max 5 per visitor IP per hour |
+| `functions/api/enquiry.js` | `POST /api/enquiry`, public. Checks the enquiry (see "Form security") and saves it |
+| `functions/api/form-config.js` | `GET /api/form-config`, gives the browser the public Turnstile site key (if set up) |
 | `functions/api/admin/enquiries/index.js` | `GET /api/admin/enquiries?status=&q=&limit=&offset=`, lists newest first |
 | `functions/api/admin/enquiries/[id].js` | `PATCH` (change status) and `DELETE` one enquiry |
 | `functions/admin/_middleware.js`, `functions/api/admin/_middleware.js` | Password check (HTTP Basic auth) for the admin page and API |
@@ -57,7 +58,26 @@ You need Node.js 18+ on your computer. Run these in the repo folder.
 6. **Redeploy:** Deployments → latest → Retry deployment (bindings and secrets only apply to new deployments).
 7. **Check:** send a test message from `/contact.html`, then open `/admin/` and sign in with `admin` + your password.
 
+8. **Turn on Cloudflare Turnstile (recommended, free):** dashboard → Turnstile → Add widget.
+   Name `samaoilkw contact`, hostnames `samaoilkw.com` and `www.samaoilkw.com` (add `samaoilkuwait.pages.dev` to test on previews), mode **Managed**.
+   Copy the two keys into the Pages project → Settings → Variables and Secrets:
+   `TURNSTILE_SITE_KEY` (type Text, public) and `TURNSTILE_SECRET_KEY` (type Secret). Then retry the deployment.
+   The security check appears on the contact form only when **both** are set; remove either one to switch it off.
+
 Until steps 2–6 are done the form keeps working: the API answers "not configured" and the form opens the visitor's email app instead.
+
+### Form security
+Checks run in this order before anything is saved:
+1. **In the browser** (`assets/site.js`): required fields, email and phone format, minimum length, inline error under each field. Without JavaScript the browser's own checks still apply.
+2. **Same-site only:** posts from another website are refused.
+3. **Honeypot + timing:** a hidden field bots fill in, and a 3-second minimum fill time. Bots get a fake "sent" and nothing is stored.
+4. **Server validation** (`functions/api/enquiry.js`): the same rules again, plus length limits and removal of control/invisible characters. Bad input is rejected with the failing field names.
+5. **Cloudflare Turnstile** (when set up): the token is verified with Cloudflare before saving.
+6. **Rate limit:** max 5 enquiries per visitor per hour (visitor IP stored only as a hash).
+7. Messages with more than 3 links are saved straight into the **Spam** tab.
+
+All database writes use bound parameters (no SQL injection), and the admin page shows enquiries as plain text (no HTML/script injection).
+For extra protection against floods you can also add a Cloudflare WAF rate-limiting rule on `/api/enquiry` (Security → WAF → Rate limiting rules).
 
 ### Local testing
 ```sh
