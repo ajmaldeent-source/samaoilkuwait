@@ -81,23 +81,82 @@
     f.addEventListener('submit',function(ev){ev.preventDefault();mailto(f)});
   });
 
-  // Contact form -> /api/enquiry (saved for the sales team). Falls back to mailto if the service is down.
+  // Contact form -> /api/enquiry (saved for the sales team).
+  // Checks fields in the browser first, adds the Cloudflare Turnstile check when the site has one set up,
+  // and falls back to mailto if the service is down.
   [].forEach.call(document.querySelectorAll('form[data-api]'),function(f){
     var ts=f.querySelector('input[name="ts"]'),btn=f.querySelector('button[type="submit"]');
     var ok=f.querySelector('.form-msg.ok'),err=f.querySelector('.form-msg.err');
+    var lang=(f.querySelector('input[name="lang"]')||{}).value==='ar'?'ar':'en';
+    var msg=function(k){return f.getAttribute('data-msg-'+k)||''};
+    var note=document.createElement('p');note.className='form-msg err';note.setAttribute('role','alert');note.tabIndex=-1;
+    err.parentNode.insertBefore(note,err);
+    var tsBox=f.querySelector('.ts-box'),widget=null,tsOn=false,tried=false;
     if(ts)ts.value=Date.now();
-    function show(el){[ok,err].forEach(function(m){if(m)m.classList.toggle('show',m===el)});if(el)el.focus()}
+    f.noValidate=true; // we show our own messages; without JS the browser's checks still apply
+
+    function show(el,text){[ok,err,note].forEach(function(m){m.classList.toggle('show',m===el)});if(el===note)note.textContent=text;if(el)el.focus()}
+
+    // ---- field checks (mirror the server rules in functions/api/enquiry.js)
+    var EMAIL=/^[^\s@<>()[\]\\",;:]+@[^\s@<>()[\]\\",;:]+\.[a-z]{2,}$/i, PHONE=/^\+?[\d\s()\-.]{6,40}$/, BAD=/[<>{}\[\]\\]|https?:\/\/|www\./i;
+    function check(el){
+      var v=el.value.trim(),k='';
+      if(el.required&&!v)k='required';
+      else if(v&&el.name==='email'&&!EMAIL.test(v))k='email';
+      else if(v&&el.name==='phone'&&!PHONE.test(v))k='phone';
+      else if(v&&(el.name==='name'||el.name==='company')&&BAD.test(v))k='invalid';
+      else if(v&&el.minLength>0&&v.length<el.minLength)k='short';
+      setErr(el,k?msg(k):'');return !k;
+    }
+    function setErr(el,text){
+      var id=el.id+'-err',box=document.getElementById(id);
+      if(!box){box=document.createElement('span');box.id=id;box.className='field-err';el.parentNode.appendChild(box)}
+      box.textContent=text;if(text)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');
+      if(text)el.setAttribute('aria-describedby',id);else el.removeAttribute('aria-describedby');
+    }
+    var fields=[].filter.call(f.elements,function(el){return el.getAttribute('data-label')&&el.tagName!=='SELECT'});
+    fields.forEach(function(el){
+      el.addEventListener('blur',function(){if(tried||el.value)check(el)});
+      el.addEventListener('input',function(){if(el.hasAttribute('aria-invalid'))check(el)});
+    });
+
+    // ---- Cloudflare Turnstile (only when the site key is configured on the server)
+    function tsToken(){return widget!==null&&window.turnstile?window.turnstile.getResponse(widget):''}
+    function tsReset(){if(widget!==null&&window.turnstile)window.turnstile.reset(widget)}
+    if(tsBox&&window.fetch){
+      fetch('/api/form-config',{headers:{Accept:'application/json'}}).then(function(r){return r.ok?r.json():{}}).then(function(c){
+        if(!c.turnstileSiteKey)return;
+        tsOn=true;tsBox.hidden=false;
+        window.samaTurnstileReady=function(){
+          widget=window.turnstile.render(tsBox,{sitekey:c.turnstileSiteKey,language:lang,theme:'light',size:'flexible',action:'enquiry',
+            callback:function(){if(note.classList.contains('show'))show(null)}});
+        };
+        var s=document.createElement('script');
+        s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=samaTurnstileReady';
+        s.async=true;s.defer=true;document.head.appendChild(s);
+      }).catch(function(){});
+    }
+
     f.addEventListener('submit',function(ev){
+      tried=true;
+      var allOk=fields.map(check).every(Boolean);
+      if(!allOk){ev.preventDefault();var first=f.querySelector('[aria-invalid]');if(first)first.focus();return}
+      if(tsOn&&!tsToken()){ev.preventDefault();show(note,msg('captcha'));return}
       if(!window.fetch||!window.FormData)return; // plain form post
       ev.preventDefault();show(null);btn.disabled=true;
       fetch(f.getAttribute('data-api'),{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
         .then(function(r){
-          if(r.ok){f.reset();if(ts)ts.value=Date.now();show(ok);return}
+          if(r.ok){f.reset();if(ts)ts.value=Date.now();tried=false;show(ok);return}
           if(r.status>=500||r.status===404)throw new Error('unavailable');
-          show(err);
+          return r.json().catch(function(){return {}}).then(function(b){
+            if(b.error==='invalid'&&b.fields){b.fields.forEach(function(n){var el=f.elements[n];if(el)setErr(el,msg(n==='email'?'email':n==='phone'?'phone':n==='message'?'short':'invalid'))});var first=f.querySelector('[aria-invalid]');if(first)first.focus()}
+            else if(b.error==='captcha')show(note,msg('captcha'));
+            else if(b.error==='rate_limited')show(note,msg('rate'));
+            else show(err);
+          });
         })
         .catch(function(){if(f.getAttribute('data-mailto'))mailto(f);else show(err)})
-        .then(function(){btn.disabled=false});
+        .then(function(){btn.disabled=false;tsReset()});
     });
   });
 })();
