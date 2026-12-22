@@ -1,4 +1,4 @@
-/* Home page only (EN + AR). Loaded after site.css / rtl.css. */
+/* Theme layer for every public page (EN + AR). Loaded after site.css / rtl.css. */
 .hero{min-height:min(860px,calc(100svh - 172px))}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/64px 64px;pointer-events:none}
 .hero .wrap{padding-top:70px;padding-bottom:170px}
@@ -82,3 +82,49 @@
 }
 h1,h2{text-wrap:balance}
 [dir="rtl"] .hstats .bigstats b{direction:ltr}
+
+/* Inner page banner */
+.banner{padding:120px 0 104px}
+.banner::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/64px 64px;pointer-events:none}
+.banner h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.08;margin-bottom:16px}
+.banner p{max-width:560px}
+.banner.has-stats{padding-bottom:170px}
+
+/* Shared surfaces */
+.card,.lgc,.kpc,.map{border-radius:18px}
+.vm .card{border:1px solid rgba(11,42,79,.2);background:linear-gradient(160deg,#123a69,var(--navy));padding:40px 34px}
+.vm .card h3{color:#fff;font-size:1.5rem;margin-top:26px}
+.vm .card p{color:#d6e1ef;font-size:1.05rem}
+.g2.plist>.card:last-child:nth-child(odd){grid-column:1/-1}
+
+/* Services page: full detail cards */
+article.svc-card{min-height:380px;scroll-margin-top:100px}
+.svc-card ul{list-style:none;margin:16px 0 0;padding:0;color:#d6e1ef;font-size:.94rem}
+.svc-card li{position:relative;padding-inline-start:20px;margin:5px 0}
+.svc-card li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+
+/* Agencies */
+.agency{display:flex;flex-direction:column}
+.agency .since{align-self:flex-start}
+.agency .links{margin-top:auto;padding-top:6px}
+@media (min-width:981px){
+  .g3>.agency:last-child:nth-child(3n+1){grid-column:1/-1}
+  .g3>.agency:last-child:nth-child(3n+1) ul{columns:2;column-gap:40px}
+}
+
+/* Forms */
+form[data-mailto]:not(.card){background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px;box-shadow:var(--shadow)}
+.info .icon{flex:none}
+form.card:hover{transform:none;border-color:var(--line)}
+input,select,textarea{border-radius:12px}
+
+@media (max-width:760px){
+  .banner,.banner.has-stats{padding-top:150px}
+  .banner{padding-bottom:60px}
+  .banner.has-stats{padding-bottom:140px}
+}
+@media (max-width:600px){
+  article.svc-card{min-height:0}
+  .svc-card svg{margin-bottom:0}
+  form[data-mailto]:not(.card){padding:24px 18px}
+}
