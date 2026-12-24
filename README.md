@@ -96,3 +96,14 @@ npx wrangler d1 migrations apply sama-enquiries --remote
 ```
 
 Notes: there is no email notification yet; check `/admin/` for new enquiries. To log out of the admin page, close the browser (Basic auth).
+
+## Blocking AI bots (search engines allowed)
+Two layers keep AI crawlers, assistants and agents off the site. People and search engines (Googlebot, Bingbot, Applebot, DuckDuckBot) are not affected.
+1. **`robots.txt`** tells about 45 AI bots (GPTBot, ClaudeBot, PerplexityBot, CCBot, Bytespider, Google-Extended, Applebot-Extended, …) not to fetch anything. It sets `Content-Signal: search=yes, ai-input=no, ai-train=no` for everyone. `_headers` adds `X-Robots-Tag: noai, noimageai`.
+2. **Server block:** `functions/_middleware.js` returns **403** to known AI user agents, signed AI agents (`Signature-Agent` header) and Cloudflare's verified AI bot categories. `robots.txt` stays readable.
+
+- Edit the block list in `lib/ai-bots.js` (`AI_BOTS`), and add the same name to `robots.txt`.
+- Turn the server block off without code: Pages → Settings → Variables → `AI_BLOCK` = `off`, then redeploy.
+- `_routes.json` keeps `/assets/*` out of Functions to save requests, so images and CSS rely on robots.txt only.
+- Bots that pretend to be a normal browser can't be caught by name.
+- No-code extra: Cloudflare dashboard → your domain → **AI Crawl Control** (or **Security → Bots → Block AI bots**) blocks AI bots at Cloudflare's edge for every file.
