@@ -99,7 +99,8 @@ Notes: there is no email notification yet; check `/admin/` for new enquiries. To
 
 ## Blocking AI bots (search engines allowed)
 Two layers keep AI crawlers, assistants and agents off the site. People and search engines (Googlebot, Bingbot, Applebot, DuckDuckBot) are not affected.
-1. **`robots.txt`** tells about 45 AI bots (GPTBot, ClaudeBot, PerplexityBot, CCBot, Bytespider, Google-Extended, Applebot-Extended, …) not to fetch anything. It sets `Content-Signal: search=yes, ai-input=no, ai-train=no` for everyone. `_headers` adds `X-Robots-Tag: noai, noimageai`.
+Five AI bots are allowed: **GPTBot, OAI-SearchBot, ChatGPT-User** (OpenAI), **ClaudeBot** (Anthropic) and **PerplexityBot**. Change them in `ALLOWED_AI_BOTS` in `lib/ai-bots.js` and in the matching group in `robots.txt`.
+1. **`robots.txt`** tells about 40 other AI bots (CCBot, Claude-User, Perplexity-User, Bytespider, Google-Extended, Applebot-Extended, …) not to fetch anything. It sets `Content-Signal: search=yes, ai-input=no, ai-train=no` for everyone. `_headers` adds `X-Robots-Tag: noai, noimageai`.
 2. **Server block:** `functions/_middleware.js` returns **403** to known AI user agents, signed AI agents (`Signature-Agent` header) and Cloudflare's verified AI bot categories. `robots.txt` stays readable.
 
 - Edit the block list in `lib/ai-bots.js` (`AI_BOTS`), and add the same name to `robots.txt`.
